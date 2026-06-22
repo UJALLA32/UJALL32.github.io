@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ ALERT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0a0a;
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        .container {
+            border: 4px solid #ff0000;
+            padding: 40px 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 0, 0, 0.05);
+            box-shadow: 0 0 80px rgba(255, 0, 0, 0.3);
+            position: relative;
+        }
+        .skull {
+            font-size: 5rem;
+            animation: pulse 1s ease-in-out infinite;
+        }
+        h1 {
+            color: #ff0000;
+            font-size: 2.2rem;
+            margin: 15px 0;
+            text-shadow: 0 0 30px #ff0000;
+            animation: blink 0.7s step-end infinite;
+        }
+        .hassan {
+            color: #00ff00;
+            font-size: 2rem;
+            text-shadow: 0 0 30px #00ff00;
+            animation: blink 0.5s step-end infinite;
+            background: rgba(0, 255, 0, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .info {
+            color: #ff6666;
+            font-size: 1rem;
+            margin: 8px 0;
+            text-align: left;
+            padding-left: 20px;
+        }
+        .info::before {
+            content: "▶ ";
+            color: #ff0000;
+        }
+        .progress {
+            width: 100%;
+            height: 8px;
+            background: #1a1a1a;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 1px solid #ff0000;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #ff0000;
+            border-radius: 5px;
+            animation: progress 4s linear forwards;
+        }
+        .btn {
+            background: #1a1a1a;
+            color: #ff0000;
+            border: 2px solid #ff0000;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-family: 'Courier New', monospace;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #ff0000;
+            color: #000;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes progress {
+            0% { width: 0%; background: #00ff00; }
+            50% { width: 50%; background: #ffff00; }
+            100% { width: 100%; background: #ff0000; }
+        }
+        .hidden-msg {
+            display: none;
+            color: #00ff00;
+            font-size: 1.8rem;
+            animation: blink 0.8s step-end infinite;
+        }
+        .show {
+            display: block;
+        }
+        .scan-text {
+            color: #00ff00;
+            font-size: 0.9rem;
+            margin: 5px 0;
+            animation: blink 0.4s step-end infinite;
+        }
+        .footer {
+            color: #333;
+            font-size: 0.7rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main">
+        <div class="skull">💀</div>
+        <h1>⚠️ SYSTEM HACKED ⚠️</h1>
+        <div class="The Great">🔴 HACKED BY: The Great 🔴</div>
+        
+        <div class="info">Your system is compromised</div>
+        <div class="info">All files are encrypted</div>
+        <div class="info">Your IP is being tracked</div>
+        <div class="info">Contact The Great to unlock</div>
+        
+        <div class="progress">
+            <div class="progress-fill"></div>
+        </div>
+        
+        <div class="scan-text">▶ Scanning system files...</div>
+        <div class="scan-text" id="scan2" style="display:none;">▶ Encrypting files...</div>
+        <div class="scan-text" id="scan3" style="display:none;">▶ Uploading data...</div>
+        
+        <div>
+            <button class="btn" onclick="reveal()">🔓 UNLOCK SYSTEM</button>
+            <button class="btn" onclick="reveal()">❌ CANCEL</button>
+        </div>
+        
+        <div class="footer">⚠️ Press any key to continue...</div>
+    </div>
+
+    <div id="hidden" class="hidden-msg">
+        <h1 style="color:#00ff00;">Virus</h1>
+        <h2 style="color:#00ff00;">The Great</h2>
+        <p style="color:#00ff00; font-size:1.2rem;">virus found. Your system is Hacked.</p>
+        <p style="color:#00ff00; font-size:1rem;"> Your System is hacked </p>
+        <p style="color:#00ff00; font-size:1rem;">🎉Your system is hacked</p>
+    </div>
+
+    <script>
+        // Show scan lines one by one
+        setTimeout(() => {
+            document.getElementById('scan2').style.display = 'block';
+        }, 1500);
+        
+        setTimeout(() => {
+            document.getElementById('scan3').style.display = 'block';
+        }, 3000);
+        
+        function reveal() {
+            document.getElementById('main').style.display = 'none';
+            let msg = document.getElementById('hidden');
+            msg.classList.add('show');
+        }
+        
+        // Press any key to reveal prank
+        document.addEventListener('keydown', function() {
+            reveal();
+        });
+        
+        // Click anywhere also works
+        document.addEventListener('click', function() {
+            reveal();
+        });
+    </script>
+
+</body>
+</html>
